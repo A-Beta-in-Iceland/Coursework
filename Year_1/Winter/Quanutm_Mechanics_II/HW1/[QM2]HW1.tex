@@ -1,0 +1,243 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsthm, mathtools}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{wrapfig}
+\usepackage[shortlabels]{enumitem}
+\usepackage{fancyhdr, color, comment, graphicx, environ}
+\usepackage[many]{tcolorbox}
+\usepackage{cases}
+\usepackage{empheq}
+\allowdisplaybreaks
+\newcommand*\widefbox[1]{\fbox{\hspace{2em}#1\hspace{2em}}}
+
+% \newtcbtheorem[]{problem}{Problem}%
+%     {enhanced,
+%     colback = black!5, %white,
+%     colbacktitle = black!5,
+%     coltitle = black,
+%     boxrule = 0pt,
+%     frame hidden,
+%     borderline west = {0.5mm}{0.0mm}{black},
+%     fonttitle = \bfseries\sffamily,
+%     breakable,
+%     before skip = 3ex,
+%     after skip = 3ex
+% }{problem}
+\newtcbtheorem{problem}{Problem}{%
+        theorem name,
+        enhanced,
+        colback = black!5, %white,
+        colbacktitle = black!5,
+        coltitle = black,
+        boxrule = 0pt,
+        frame hidden,
+        borderline west = {0.5mm}{0.0mm}{black},
+        fonttitle = \bfseries\sffamily,
+        breakable,
+        before skip = 3ex,
+        after skip = 3ex
+    }{problem}
+
+\newcommand{\D}{\mathrm{d}}
+\newenvironment{sol}
+    {\emph{Answer:}
+    }
+    {
+    }
+\specialcomment{com}{ \color{blue} \textbf{Comment:} }{\color{black}} %for instructor comments while grading
+
+
+\title{Quantum Mechanics Homework 1}
+\author{Yiting Pei}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\section*{Problem 1}
+We note that the Hamiltonian is given by
+\begin{align*}
+    \hat{\mathbf{H}} = \frac{\hat{\boldsymbol{\pi}}^2}{2m} + q\phi 
+\end{align*} 
+First, we calculate $\frac{d\hat{\mathbf{x}}}{dt}$
+    \begin{align*}
+        \frac{d\hat{\mathbf{x}}}{dt} &= \frac{\partial \hat{\mathbf{x}}}{dt} - \frac{i}{\hbar}\left[\hat{\mathbf{x}}, \hat{\mathbf{H}}\right] \\
+        &= -\frac{i}{\hbar}\left[\hat{\mathbf{x}}, \hat{\mathbf{H}}\right]\\
+        &= -\frac{i}{\hbar}\left[\hat{\mathbf{x}}, \frac{\hat{\boldsymbol{\pi}}^2}{2m} + q\phi\right] \\
+        &= -\frac{i}{\hbar}\left[\hat{\mathbf{x}}, \frac{\hat{\boldsymbol{\pi}}^2}{2m}\right] - \frac{i}{\hbar}\left[\hat{\mathbf{x}}, q\phi\right] \\
+        &= -\frac{1}{2m} \frac{i}{\hbar}\left[\hat{\mathbf{x}}, (\hat{\mathbf{p}} - q\hat{\mathbf{A}})^2\right] - q\frac{i}{\hbar}\left[\hat{\mathbf{x}}, \phi\right] \tag{$\hat{\mathbf{A}}$ and $\phi$ are equations of $\hat{\hat{\mathbf{x}}}$}\\
+        &= -\left(\frac{1}{2m} \frac{i}{\hbar}\left[\hat{\mathbf{x}}, \hat{\mathbf{p}}^2\right] - \frac{q}{m} \frac{i}{\hbar}\left[\hat{\mathbf{x}}, \hat{\mathbf{p}}\hat{\mathbf{A}}\right] + \frac{q^2}{2m} \frac{i}{\hbar}\left[\hat{\mathbf{x}}, \hat{\mathbf{A}}^2\right]\right) \\
+        &= -\frac{1}{2m} \frac{i}{\hbar}\left[\hat{\mathbf{x}}, \hat{\mathbf{p}}^2\right] + \frac{q}{m} \frac{i}{\hbar}\left[\hat{\mathbf{x}}, \hat{\mathbf{p}}\hat{\mathbf{A}}\right]\\
+        &= -\frac{1}{2m}\frac{i}{\hbar}\left(\left[\hat{\mathbf{x}},\hat{\mathbf{p}}\right]\hat{\mathbf{p}} + \hat{\mathbf{p}}\left[\hat{\mathbf{x}}, \hat{\mathbf{p}}\right] \right) + \frac{q}{m}\frac{i}{\hbar}\left(\left[\hat{\mathbf{x}}, \hat{\mathbf{p}}\right]\hat{\mathbf{A}} +  \hat{\mathbf{p}}\left[\hat{\mathbf{x}}, \hat{\mathbf{A}}\right]\right)\\
+        &= -\frac{1}{m}\frac{i}{\hbar}\left(i\hbar\hat{\mathbf{p}}\right) + \frac{q}{m}\frac{i}{\hbar}\left(i\hbar\hat{\mathbf{A}}\right)\\
+        &= -\frac{i\hbar}{m}\frac{i}{\hbar}\left(\hat{\mathbf{p}} - q\hat{\mathbf{A}}\right)\\
+        &= \boxed{\frac{\hat{\boldsymbol{\pi}}}{m}}
+    \end{align*}
+
+Next, we calculate $\frac{d\hat{\boldsymbol{\pi}}}{dt}$
+    \begin{align*}
+        \frac{d\hat{\boldsymbol{\pi}}}{dt} &= \frac{\partial \hat{\boldsymbol{\pi}}}{\partial t} + \frac{i}{\hbar}\left[ \hat{\mathbf{H}}, \hat{\boldsymbol{\pi}}\right]\\
+        &=  \frac{\partial}{\partial t} \left( \hat{\mathbf{p}} - q\hat{\mathbf{A}}\right) + \frac{i}{\hbar}\left[ \frac{\hat{\boldsymbol{\pi}}^2}{2m} + q\phi, \hat{\boldsymbol{\pi}} \right]\\
+        &= -\frac{\partial}{\partial t} q\hat{\mathbf{A}} + \frac{i}{\hbar}\left[ \frac{\hat{\boldsymbol{\pi}}^2}{2m}, \hat{\boldsymbol{\pi}} \right] + \frac{i}{\hbar}\left[ q\phi, \hat{\boldsymbol{\pi}} \right]\\
+        &= -q\frac{\partial \hat{\mathbf{A}}}{\partial t} + \frac{i}{2m\hbar}\hat{\boldsymbol{\pi}}\left[\hat{\boldsymbol{\pi}}, \hat{\boldsymbol{\pi}}\right] + \frac{i}{2m\hbar}\left[\hat{\boldsymbol{\pi}}, \hat{\boldsymbol{\pi}}\right] \hat{\boldsymbol{\pi}} + q\frac{i}{\hbar}\left[\phi, \hat{\mathbf{p}} - q\hat{\mathbf{A}}\right]\\
+        &= -q\frac{\partial \hat{\mathbf{A}}}{\partial t} + \frac{i}{2m\hbar}\hat{\boldsymbol{\pi}}\left[\hat{\boldsymbol{\pi}}, \hat{\boldsymbol{\pi}}\right] + \frac{i}{2m\hbar}\left[\hat{\boldsymbol{\pi}}, \hat{\boldsymbol{\pi}}\right] \hat{\boldsymbol{\pi}} + q\frac{i}{\hbar}\left[\phi, \hat{\mathbf{p}}\right]
+    \end{align*}
+Let's now calculate $\hat{\boldsymbol{\pi}}\left[\hat{\boldsymbol{\pi}}, \hat{\boldsymbol{\pi}}\right] + \left[\hat{\boldsymbol{\pi}}, \hat{\boldsymbol{\pi}}\right]\hat{\boldsymbol{\pi}}$ and $\left[\phi, \hat{\mathbf{p}}\right]$
+    \begin{align*}
+        \hat{\boldsymbol{\pi}}\left[\hat{\boldsymbol{\pi}}, \hat{\boldsymbol{\pi}}\right] + \left[\hat{\boldsymbol{\pi}}, \hat{\boldsymbol{\pi}}\right]\hat{\boldsymbol{\pi}} &=-\hat{\pi_j}\epsilon_{jkl}i\hbar q B_k - i\hbar q\epsilon_{jkl}B_k\hat{\pi_j}\\
+        &= i\hbar \left(\hat{\boldsymbol{\pi}} \times \mathbf{B} - \mathbf{B} \times \hat{\boldsymbol{\pi}} \right)\\
+        &= 2i\hbar \left(\hat{\boldsymbol{\pi}} \times \mathbf{B} \right)
+    \end{align*}
+Moreover, we have
+    \begin{align*}
+        \left[\phi, \hat{\mathbf{p}}\right] \psi &= \left(\phi \hat{\mathbf{p}} - \hat{\mathbf{p}} \phi\right) \psi\\
+        &= i \hbar\phi \nabla \psi - i \hbar \nabla \phi \psi\\
+        &= i \hbar\phi \nabla \psi - i \hbar \left(\nabla \phi \right) \psi - i \hbar \psi \nabla \phi\\
+        &= -i\hbar \left(\nabla \phi\right) \psi
+    \end{align*}
+
+Therefore, $\left[ \phi, \hat{\mathbf{p}}\right] = -i\hbar \left(\nabla \phi\right)$. Finally, we can calculate that
+    \begin{align*}
+        \frac{d\hat{\boldsymbol{\pi}}}{dt} &= -q\frac{\partial \hat{\mathbf{A}}}{\partial t} + \frac{1}{m}\left(\hat{\boldsymbol{\pi}} \times \mathbf{B} \right) - q \left(\nabla \phi\right)\\
+        &= q\left(\left(-\frac{\partial \hat{\mathbf{A}}}{\partial t} - \nabla \phi\right) + \frac{d \hat{\mathbf{x}}}{dt} \times \mathbf{B}\right)
+        &= \boxed{q\left(\mathbf{E} + \frac{d \hat{\mathbf{x}}}{dt} \times \mathbf{B}\right)}\\
+    \end{align*}
+
+
+
+
+    \section*{Problem 2}
+The new vector potential has singularities cause by the gauge transformation at $x = \pi n$ or $y = n \pi$ since at those points $\Lambda$ is not analytical. The magnetic field is unaffected everywhere since 
+\begin{align*}
+    \mathbf{B}' &= \nabla \times \mathbf{A}' \\
+    &= \nabla \times (\mathbf{A} + \nabla \Lambda)\\
+    &= \nabla \times \mathbf{A} + \nabla \times \nabla \Lambda \quad (\text{note that } \nabla \times \nabla \Lambda = 0 \text{ for any smooth } \Lambda)
+    &= \nabla \times \mathbf{A}\\
+    &= \mathbf{B}
+\end{align*}
+excpet at the singularities of $\Lambda$ at $x = \pi n$ or $y = n \pi$, where the magnetic field is delta function.\par
+Furthermore, the flux is given by 
+\begin{align*}
+    \Phi_B = \oint_{\Gamma} \mathbf{A} \cdot d \Gamma
+\end{align*}
+ Hence, the flux is not conserved if the contour $\Gamma$ enclose any singularites, where the new flux will be calculated with residue theorem. If the contour does not enclose any singularities, the flux is conserved.\par
+
+
+
+
+\section*{Problem 3}
+\begin{enumerate}[(a)]
+    \item The energy eigenvalues are given by $E_{l, \Phi} = \frac{\hbar^2}{2mR^2}\left(l + \frac{e}{\left\lvert e\right\rvert}\frac{\Phi}{\Phi_0}\right)^2$.
+    \begin{figure}[h!]
+        \centering
+         \includegraphics[width = 0.7\textwidth]{Energy over flux.png}
+         \label{fig:Cylinder of Nitrogen Gas}
+    \end{figure}
+    For the ground state energy, the $l$ is choosen to minize the energy eigenvalue. Hence, when $\Phi/ \Phi_0 \pm 1$, $l \mp 1$ and brings the energy eigenvalue back to the same value before the shift. Hence, the ground state energy eigenvalue is periodic.
+    \item The ground state emergy eigenvalue at $n = 0$ is $E_{0, \Phi} = \frac{q\hbar}{2mR^2}\left(\frac{\Phi}{\Phi_0}\right)^2$. Hence, three angular momenutm quantum number is 0, -1, 1.
+    \item  Start from finding $I$ assuming that the wave function is of the form $\psi = C e^{il\varphi}$, then
+        \begin{align*}
+            I &= \frac{-e*\mathbf{v}}{2\pi R}\\
+            &= \frac{-e}{mR} \psi^* \hat{\mathbb{\pi}}\psi\\
+            &= \frac{-e}{2\pi mR} e^{-il\varphi} \frac{\hbar}{R}\left(-i\frac{\partial}{\partial \varphi}+ \frac{\Phi}{\Phi_0}\right) e^{il\varphi} d\varphi\\
+            &= \frac{- e\hbar}{2\pi mR^2}\left(l + \frac{\Phi}{\Phi_0}\right)
+        \end{align*}
+        Now,
+        \begin{align*}
+            -\frac{\partial E_{GS}}{\partial \Phi} &= -\frac{\partial}{\partial \Phi} \frac{\hbar^2}{2mR^2}\left(l + \frac{\Phi}{\Phi_0}\right)^2\\
+            &= -\frac{\hbar^2}{mR^2\Phi_0}\left(l + \frac{\Phi}{\Phi_0}\right)\\
+            &= \frac{- e\hbar}{2\pi mR^2}\left(l + \frac{\Phi}{\Phi_0}\right)
+        \end{align*}
+        Hence, $I = -\frac{\partial E_{GS}}{\partial \Phi}$.
+    \item We will show the current is periodic
+    \begin{figure*}
+        \centering
+        \includegraphics[width = 0.7\textwidth]{current.png}
+        \label{fig:Cylinder of Nitrogen Gas}
+    \end{figure*}
+\end{enumerate}
+
+
+
+
+\section*{Problem 4}
+\begin{enumerate}[(a)]
+    \item The Hamiltonian is given by
+    \begin{align*}
+        \hat{H} = \frac{p_y}{2m} + \frac{1}{2m}\left(p_x + eBy\right)^2 +eEy
+    \end{align*}
+    \item Now we rearrange the Hamiltonian, since $[p_x, H] = 0$,
+        \begin{align*}
+            \hat{H} &= \frac{p_y^2}{2m} + \frac{1}{2m}\left(p_x + eBy \right)^2 +eEy\\
+            &= \frac{p_y^2}{2m} + \frac{1}{2m}\left(p_x^2 + 2eByp_x + e^2B^2y^2 + 2emEy\right)\\
+            &= \frac{p_y^2}{2m} + \frac{1}{2m} \left[p_x^2 + 2eBp_xy + e^2B^2y^2 + 2meEy\right]\\
+            &= \frac{p_y^2}{2m} + \frac{e^2B^2}{2m} \left[y^2 + 2\left(\frac{p_x}{eB}+\frac{mE}{eB^2}\right)y + \left(\frac{p_x}{eB}+ \frac{mE}{eB^2}\right)^2 - \frac{2mEp_x}{e^2B^3}-\frac{m^2E^2}{e^2B^4}\right]\\
+            &= \frac{p_y^2}{2m} + \frac{e^2B^2}{2m}\left(y+\frac{p_x}{eB} + \frac{mE}{eB^2}\right)^2 - \frac{Ep_x}{B} - \frac{mE^2}{2B^2}\\
+            &= \frac{p_y^2}{2m} + \frac{1}{2}m\omega^2\left(y+\frac{p_x}{eB} + \frac{mE}{eB^2}\right)^2 - \frac{Ep_x}{B} - \frac{mE^2}{2B^2} \tag{$\omega = \frac{eB}{m}$}\\
+        \end{align*}
+        Then, the creation and annihilation operators are given by
+        \begin{align*}
+            a = \sqrt{\frac{m\omega}{2\hbar}}\left(y + \frac{p_x}{eB} + \frac{mE}{eB^2}\right) + i\sqrt{\frac{1}{2m\hbar\omega}}p_y\\
+            a^{\dagger} = \sqrt{\frac{m\omega}{2\hbar}}\left(y + \frac{p_x}{eB} + \frac{mE}{eB^2}\right) - i\sqrt{\frac{1}{2m\hbar\omega}}p_y
+        \end{align*}
+        \item We can observe that the energy eigenvalues are given by 
+        \begin{align*}
+        E_n = \left(n + \frac{1}{2}\right)\hbar \omega - \frac{Ep_x}{B} - \frac{mE^2}{2B^2}
+        \end{align*}
+        Since bot quantum number $n$ and $p_x$ are explicit in the energy eigenvalue, there should be no degeneracy. The existance of electric field cause the existence of the termn with $p_x$. Without the electric field, the wavefunction will have a degeneracy of $N = \frac{BL^2}{\phi}$
+        \item Since the $[p_x, H] = 0$, $p_x$ is a quantum number, the wavefunction should be in the form
+        \begin{align*}
+            \psi_0 = e^{\frac{ip_x x}{\hbar}}u_0
+        \end{align*} 
+        where $u_0$ is the ground state wavefunction of the harmonic oscialltor. Hence
+        \begin{align*}
+            \psi_0 = e^{\frac{ip_x x}{\hbar}} \left(\frac{m\omega}{\pi\hbar}\right)^{1/4}\exp\left(\frac{-m\omega\left(y+\frac{p_x}{eB} + \frac{mE}{b^2}\right)}{2\hbar}\right)
+        \end{align*}
+    \item We start from the defintion of the magnetic translation operators
+        \begin{align*}
+            \hat{K_x} &= -\frac{\hbar}{l_B^2} \hat{Y} \\
+            \hat{K_y} &= \frac{\hbar}{l_B^2} \hat{X} \tag{$l_B = \sqrt{\frac{\hbar}{eB}}$}
+        \end{align*}
+        therefore 
+        \begin{align*}
+            \hat{X} = \frac{l_B^2}{\hbar}\hat{K_y} \quad \hat{Y} = -\frac{l_B^2}{\hbar}\hat{K_x}
+        \end{align*}
+        Note that $\hat{\mathbf{K}}$ is given by $\hat{\mathbf{K}} = \hat{\boldsymbol{\pi}} + e\mathbf{E}t + e \mathbf{x} \times \mathbf{B}$ and $\left[\hat{\mathbf{K}}, H\right]$. Hence, we have
+        \begin{align*}
+            \hat{K_y} &= \pi_y - eEt+ eBx\\
+            \hat{K_x} &= \pi_x + eBy
+        \end{align*}
+        Therefore
+        \begin{align*}
+            \frac{d\hat{X}}{dt} &= \frac{\partial \hat{X}}{\partial t}+ \frac{i}{\hbar}\left[\hat{X}, \hat{H}\right]\\
+            &= \frac{l_B^2}{\hbar}\frac{\partial \hat{K_y}}{\partial t} + \frac{il_B^2}{\hbar^2}\left[\hat{K_y}, \hat{H}\right]\\
+            &= -\frac{l_B^2}{\hbar}Et\\
+            &= -\frac{E}{B}
+        \end{align*}
+        \begin{align*}
+            \frac{d\hat{Y}}{dt} &= \frac{\partial \hat{Y}}{\partial t}+ \frac{i}{\hbar}\left[\hat{Y}, \hat{H}\right]\\
+            &= -\frac{l_B^2}{\hbar}\frac{\partial \hat{K_x}}{\partial t} +\frac{il_B^2}{\hbar^2}\left[\hat{K_x}, \hat{H}\right]\\
+            &= 0
+        \end{align*}
+        Hence the euqation of motion of the guiding center is 
+        \begin{empheq}[box=\widefbox]{align}
+                \frac{d\hat{X}}{dt} &= -\frac{E}{B}\\
+                \frac{d\hat{Y}}{dt} &= 0
+        \end{empheq}
+\end{enumerate}
+
+
+
+
+
+
+\section*{Problem 5}
+For this particle in the magnetic field, the momentum is transformed from $\hat{\mathbf{p}}$ to $\hat{\mathbf{p}} - q\hat{\mathbf{A}}$. We also need to consider the energy given by the scalar potential and the spin-orbit coupling. The Hamiltonian is given by
+\begin{align*}
+    \hat{\mathbf{H}} = \frac{(\hat{p_x} - q\hat{A_x})^2 - (\hat{p_y} - q\hat{A_y})^2}{2m} \hat{\sigma_3} + \frac{(\hat{p_x} - q\hat{A_x})(\hat{p_y} - q\hat{A_y})}{m}\sigma_1 + q\phi  -\frac{g_s\mu_B}{\hbar} \mathbf{S} \cdot \mathbf{B}
+\end{align*}
+\end{document}
+

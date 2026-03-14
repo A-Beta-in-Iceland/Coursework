@@ -1,0 +1,209 @@
+\documentclass[11pt, twocolumn]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsthm, mathtools}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{wrapfig}
+\usepackage{enumitem, fancyhdr, color, comment, graphicx, environ}
+\usepackage[many]{tcolorbox}
+\usepackage{cases}
+\tikzset{>=latex} % for LaTeX arrow head
+\usetikzlibrary{calc} 
+\usetikzlibrary{patterns,snakes}
+\usepackage{url}
+\usepackage{hyperref}
+
+\title{Magnetic Monopole Construction on the Aharonov- Bohm Effect}
+\author{Christopher Hays, James Rush, Yiting Pei}
+\date{March 2025}
+
+\begin{document}
+
+\maketitle
+
+\section{Aharonov-Bohm Effect}
+\subsection{Setup}
+    \begin{figure}[h!]
+        \centering
+        \begin{tikzpicture}[scale=1]
+            \def\R{1}
+            \def\A{11}   % amplitude
+            \def\s{6}    % coil segment length
+            \def\L{4}    % coil length
+            \def\a{0.5}  % coil segment aspect
+            \def\dx{0.9} % vertical shift
+            \def\dy{0.2} % horizontal shift
+            \draw[snake=coil,thick,segment amplitude=2*\A,segment length=\s,segment aspect=\a]
+            (0,0) -- (0,\L);
+            \draw[<->]
+            (0,-\dy) -- (2,-\dy) node[midway, below] {$R$};
+            \draw[->]
+            (0,2) -- (0,\L+\dy); % magnetic field
+            \draw[->](0.3,2) -- (0.3,\L+\dy);
+            \draw[->](-0.3,2) -- (-0.3,\L+\dy) node[left] {$\mathbf{B}$};
+            \draw[-latex] (0,1.75) ellipse (2 and 0.75); % orbit
+            \draw[circle,fill=black] (2,1.75) circle (0.05) node [right]{$e$}; % charge
+            \draw[->] (2.25,2) arc [start angle= 0, end angle=30, x radius= 2, y radius= 0.75];
+    \end{tikzpicture}
+    \caption{Configuration of Aharanov Bohm Effect}
+    \label{AB_setup}
+    \end{figure}
+Let's first consider the following setup. Consider an infinite solenoid with a constant current runing through it. Then, inside the selonoid there would exist a magnetic field of strength $B$. Place a particle with charge $e$ and mass $m$, what would be the motion of the particle? Classically, the particle should not experience effect caused by the magnetic field since the magnetic field is zero. However, under quantum mechanics, the particle would be effected by the presence of the magnetic field even though the magnetic field is zero outside the selnoid.\par
+Consider the Hamitlonian of the particle: due to the presence of the magnetic field, we need to consider the vector potential $\mathbf{A}$. The Hamiltonian is given by 
+\begin{align}
+    \mathbf{H} = \frac{1}{2m}(\mathbf{p} - e\mathbf{A})^2
+\end{align}
+Substituting with the kinetic momentum $\boldsymbol{\pi} = m\mathbf{v} = \mathbf{p} - q\mathbf{A}$, the new Hamitlonian becomes
+\begin{align}
+    \mathbf{H} = \frac{\boldsymbol{\pi}^2}{2m}
+\end{align}
+By calculating the Heisengberg equation of motion, we can observe that
+    \begin{align*}
+        \frac{d\mathbf{x}}{dt} &= -\frac{1}{i\hbar}[\mathbf{x}, \mathbf{H}] = \frac{\boldsymbol{\pi}}{m} \\
+        \frac{d\boldsymbol{\pi}}{dt} &= -\frac{1}{i\hbar}[\boldsymbol{\pi}, \mathbf{H}] = e\frac{d\mathbf{x}}{dt} \times \mathbf{B} \tag{Absent of electric field}
+    \end{align*}
+Which agrees with Lorentz force equation. Furthermore, the eigenstate of the Hamiltonian are given by Landau level with a phase shift due to the vector potential, with the phase shift given by
+    \begin{align}
+        \phi = \frac{e}{c\hbar}\oint \mathbf{A} \cdot d\mathbf{x}
+    \end{align}
+
+\subsection{Monopole Explanation}
+In order to explain the phase shift, we will consider projecting the Aharanov Bohm effect on to a sphere which encloses a magnetic monopole and understand vector potential and magnetic field as geometry object on the sphere. Hence, in the next section, we will first discuss the idea of parallel transport and connection on a surface. Then, we will understand vector potential as a connection on the base sphere and its effect on the quatumn state.\par
+
+% % Parallel Transport
+% \begin{figure}[h!]
+%     \centering
+%     \begin{tikzpicture}[scale=1]
+%     % Draw a 2D circle representing the sphere
+%     \draw[thick] (0,0) circle (3cm);
+    
+%     % Draw the parallel transport path as smooth curves
+%     \draw[thick,red] (-2,1.5) to[out=30,in=150] (2,1.5);
+%     \draw[thick,red] (2,1.5) to[out=-90,in=60] (1,-2);
+%     \draw[thick,red] (1,-2) to[out=180,in=-120] (-2,1.5);
+    
+%     % Draw vectors
+%     \draw[thick,->] (-2,1.5) -- ++(0.5,0.2) node[anchor=south]{$v_0$};
+%     \draw[thick,->] (0,2) -- ++(0.5,0) node[anchor=south]{$v_{0.5}$};
+%     \draw[thick,->] (2,1.5) -- ++(0.5,-0.2) node[anchor=south]{$v_1$};
+%     \draw[thick,->] (1.5,0) -- ++(0.3,-0.4) node[anchor=south]{$v_{1.5}$};
+%     \draw[thick,->] (1,-2) -- ++(-0.2,-0.5) node[anchor=north]{$v_2$};
+%     \draw[thick,->] (-0.5,-1.5) -- ++(-0.4,-0.3) node[anchor=north]{$v_{2.5}$};
+%     \draw[thick,->] (-2,1.5) -- ++(-0.5,0.1) node[anchor=north]{$v_f \neq v_0$};
+
+%     \end{tikzpicture}
+% \end{figure}
+
+Consider a vector on a surface, we can transport the vector along some curve without rotating it. This process is called parallel transport. Supposed the curve is simple and closed, when the vector returns to the orginal point, the vector may not return to the original vector but rotated by some angle, known as homology. The reason of this rotation is due to the freedom of coordinate choice at each point on the surface, which is known as local symmetry. The local choice of the coordinate is described by a mathmatical object called connection.\par
+
+%% Formalism of monopole
+% Vector potential as connection
+Now, consider a magnetic monopole with magnetic charge $g$ enclosed by a sphere. Hence a vector potential is defined given by $\mathbf{B} = \nabla \times \mathbf{A}$. The vector potential $\mathbf{A}$ can be considered as the connection on the surface of the sphere. Then, the eigenstate of the electron is parrallel transported along some simple closed path and the phase shift is given by the homology. Then, in this case, the magnetic field $\mathbf{B}$ is some intrinstric curvature given by the connection.\par
+% Dirac string
+Since the magnetic field goes to inifinity where the magnetic charge is placed, combined Gauss law for magentism, the magnetic field is given by
+    \begin{align}
+        \nabla \cdot \mathbf{B} = 4\pi g\delta^3(\mathbf{r})
+    \end{align}
+% Gauge transformation
+Due to the sigularity in the magnetic field, we know that there must exist sigularity in the vector potential, which is a half-line in the space, known as the Dirac string. It is worth noting that the Dirac sting does not violate with the consistency of Maxwell's equations. Hence  Since magnetic field is gauge invariant, the vector potential is not unique. We can make a gauge choice over the vector potential $\mathbf{A}$. Two of the choses of the vector potential are 
+    \begin{align}
+        \mathbf{A}_N &= g\frac{1-\cos{\theta}}{r\sin{\theta}}\hat{\phi} \\
+        \mathbf{A}_S &= -g\frac{1+\cos{\theta}}{r\sin{\theta}}\hat{\phi}
+    \end{align}
+Then, on the sphere, the sigularities of $\mathbf{A}_N$ and $\mathbf{A}_S$ are two points, which we call the north and the south pole respectively. In order to avoid those singularities, we can combine two patches of the vector potential over the sphere, where the southern patch of the sphere is assigned with $\mathbf{A}_N$ and the northern patch of the sphere is assigned with $\mathbf{A}_S$. The transformation from $\mathbf{A}_N$ to $\mathbf{A}_S$ is an $U(1)$ transformation given by $e^{i\phi}$. The two patches overlaps at the equator of the sphere. On the overlap, the gauge transformation act like a transtion function which turn locally defined Lie Algebra valued 1-form to be spliced together into a Lie algebra valued 1-form.\par
+% need to talk abou the patches overlap which makes locally define Lie Algebra value 1-form to be spliced to gether into a Lie alegbra vaued 1-form
+
+\section{Introduction to Tonomura’s Experiments}
+Prior to the experiments by Tonomura et al., the existence of the Aharonov--Bohm (AB) effect had been a topic of debate.  
+With these experiments, not only was the existence of the Aharonov--Bohm effect definitively demonstrated for the first time, but with it was also shown that the fundamentality of the electromagnetic vector potential superseded that of the electromagnetic fields themselves---Contradicting previously held conceptions from quantum theory.
+\textbf{*Additionally, the experiment performed by Tonomura was among the first to directly link flux quantization to the Aharonov--Bohm effect.*}
+
+The existence of the Aharonov--Bohm effect was demonstrated through two experiments conducted by Tonomura et al.: the first in 1982 and the second in 1986. The second experiment built upon the earlier one, addressing several design and procedural limitations. In both cases, the AB effect was observed by interfering a reference electron beam with an objective electron beam whose combined paths enclosed a magnetic flux from a toroidal magnet. The resultant interference pattern was recorded on a film, forming a hologram that was later reconstructed using a He--Ne laser.
+
+\subsection{Experimental Design}
+The Aharonov--Bohm effect was measured by electron holography, capturing the interference pattern generated by the superposition of two electron beams---one enclosing a magnetic flux and another with no magnetic flux present. The source of the magnetic flux was a toroidal ferromagnet coated with a superconducting layer. The superconducting compound chosen in the experiment was bulk Nb, and a thin copper layer was evaporated over the entire magnet to prevent extraneous effects from the electron beam penetrating the magnet. Using the experiment’s schematic (Fig.~\ref{fig:tonomura-setup}), the phase difference between the reference and object waves was recorded on the film as interference fringes.  
+Once recorded, the hologram could be optically reconstructed using a He--Ne laser, as illustrated in Fig.~\ref{fig:tonomura-reconstruction}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.5\columnwidth]{hologram_formation.png}
+  \caption{Schematic diagram from Tonomura (1986) illustrating the electron
+    biprism holography setup: the object wave and reference wave overlap
+    to form a hologram on the recording medium.}
+  \label{fig:tonomura-setup}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\columnwidth]{optical_reconstruction.png}
+  \caption{Optical reconstruction procedure from Tonomura (1986), using a
+    He--Ne laser to produce an interference micrograph from the recorded
+    hologram.}
+  \label{fig:tonomura-reconstruction}
+\end{figure}
+
+The fabrication of the toroidal magnet was refined between the first and second experiments, allowing for a more accurate toroid to be produced and minimizing unwanted path-length contributions from asymmetries in the enclosed magnetic flux. The enhanced design helped reduce flux leakage and ensured better shielding, which was crucial for isolating the AB effect.
+
+Phase amplification was employed to clarify the phase shifts produced by the AB effect. In the 1986 experiment, the amplification was achieved by tilting a conjugate reference beam against the primary reference beam in the hologram’s reconstruction step. This doubled the phase difference present in the image, aiding in the analysis of the experimental results. Furthermore, the temperature dependence of the superconducting layer demonstrated that the phase shifts disappeared when the temperature of the superconductor rose above its critical temperature, confirming the role of superconductivity in maintaining the well-defined flux.
+
+\subsection{Discussion of Results}
+The phase difference measured in both experiments agreed with the theoretically predicted values. The interference pattern from the electron beam was magnified by a factor of 1000 using electron lenses. Note that this magnification did not affect the relative phase shift itself but improved visibility.
+
+The demonstration of flux quantization provided by these experiments provides direct evidence for the quantization of magnetic charge, if they exist, and thus evidence for the quantized charge of Dirac monopoles.
+
+Figure~\ref{fig:tonomura-micrographs} combines several representative electron
+hologram micrographs at different experimental conditions from the 1986 Tonomura
+paper. They demonstrate the AB effect under varying temperatures and
+phase‐amplification settings.
+
+\begin{figure*}[htbp]
+  \centering
+  % First row
+  \begin{minipage}[b]{0.3\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{micrograph_even_1x_4kelvin.png}
+    \par (a) 4 K, even phase (1x)
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.3\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{micrograph_even_2x_4kelvin.png}
+    \par (b) 4 K, even phase (2x)
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.3\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{micrograph_even_2x_15kelvin.png}
+    \par (c) 15 K, even phase (2x)
+  \end{minipage}
+
+  \vskip\baselineskip
+
+  % Second row
+  \begin{minipage}[b]{0.3\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{micrograph_odd_1x_4kelvin.png}
+    \par (d) 4 K, odd phase (1x)
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.3\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{micrograph_odd_2x_4kelvin.png}
+    \par (e) 4 K, odd phase (2x)
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.3\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{micrograph_odd_2x_9kelvin.png}
+    \par (f) 9 K, odd phase (2x)
+  \end{minipage}
+
+  \caption{Representative electron hologram micrographs from Tonomura (1986).
+    Top row: ``even'' phase‐amplification settings at different temperatures.
+    Bottom row: ``odd'' phase‐amplification settings. The center toroidal region
+    is the superconducting magnet, and the concentric fringes show shifts
+    indicative of the Aharonov--Bohm effect.}
+  \label{fig:tonomura-micrographs}
+\end{figure*}
+\end{document}
